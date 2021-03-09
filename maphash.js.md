@@ -1,0 +1,1 @@
+maphash.js documentation
