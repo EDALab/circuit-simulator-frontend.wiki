@@ -1,0 +1,1 @@
+styleRule.js documentation
