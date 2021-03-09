@@ -1,0 +1,1 @@
+main.js houses general-purpose methods that handle various functionality ranging from: mouse events, drawing the grid, applying event handlers, and more. 
