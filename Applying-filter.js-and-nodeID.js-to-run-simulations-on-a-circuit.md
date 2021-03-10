@@ -1,3 +1,5 @@
+# Summary Explanation: 
+
 partsAll array is a global array of all the devices currently on the grid; it is accessible by multiple files. 
 
 For running simulations on a circuit on the grid:
@@ -15,11 +17,11 @@ nodeID.js then takes the filtered circuit and simplifies it further to the point
 
 The output of nodeID  is a hashmap as well, but the keys are the 1-letter abbreviations of the names of components (ie C for capacitor, R for resistor, etc..) and the values indexed by the keys are lists of the devices of that type. 
  
-Take the below example circuit: 
+## Take the below example circuit: 
 
 ![example circuit](https://github.com/EDALab/circuit-simulator-frontend/blob/christina_subcircuits_new/exampleCircuitForDocumentation.PNG) 
 
-Raw initial form of circuit after calling connectGraph() on partsAll array and taking the 0th circuit:
+### Raw initial form of circuit after calling connectGraph() on partsAll array and taking the 0th circuit:
 {
     "0": {
         "partType": "capacitor",
@@ -327,7 +329,7 @@ Raw initial form of circuit after calling connectGraph() on partsAll array and t
     }
 }
 
-After applying filter.js: 
+### After applying filter.js: 
 
 {
     "0": {
@@ -419,7 +421,7 @@ After applying filter.js:
     }
 }
 
-After nodeID.js:
+### After nodeID.js:
 
 {
     "C": [{
