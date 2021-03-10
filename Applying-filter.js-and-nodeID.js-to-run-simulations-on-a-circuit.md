@@ -332,7 +332,8 @@ The output of nodeID  is a hashmap as well, but the keys are the 1-letter abbrev
     }
 }
 
-### After applying filter.js: 
+### After applying filter.js: Notice how we have a GND_Abs (absolute ground) and a specific ground GND_1
+Notice how lines are still considered their own separate entities -- they are parts in and of themselves
 
 {
     "0": {
@@ -424,7 +425,7 @@ The output of nodeID  is a hashmap as well, but the keys are the 1-letter abbrev
     }
 }
 
-### After nodeID.js:
+### After nodeID.js: Notice how it got rid of the lines as parts. Instead, devices/components that were connected to the same line are now shown to be connected through each other due to their matching node values -- nodeID effectively cuts out the middleman and identifies what nodes each device is connected to, so that in the backend, it is easy to use this json with the PySpice api, which requires specifying left and right nodes of a device when we want to add it to a circuit (building up a netlist). 
 
 {
     "C": [{
