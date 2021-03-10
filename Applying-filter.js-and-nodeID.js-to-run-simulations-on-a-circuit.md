@@ -10,9 +10,12 @@ Otherwise, if only 1 circuit is on the grid, we choose the element at the 0th in
 Filter.js turns the array of devices into a hashmap of devices where the key is an integer starting with -1 reserved for ground component, and going up 0, 1, 2, etc... depending on number of components. The components in the hashmap have the bare minimum info needed to represent a device and send it over to the backend for simulation:
 
 Every device has the following template of attributes after filter.js:
+connect: is an array of size equal to the number of other devices this device is connected to. 
+
 `{ id: '', type: '', value: [], connect: [], name: value.name }`
 
 nodeID.js then takes the filtered circuit and simplifies it further to the point where every device after applying nodeID.js on the circuit, has the following format: 
+
 `{ id: '', name: '', value: '', node1: '', node2: ''}`
 
 The output of nodeID  is a hashmap as well, but the keys are the 1-letter abbreviations of the names of components (ie C for capacitor, R for resistor, etc..) and the values indexed by the keys are lists of the devices of that type. 
