@@ -444,3 +444,8 @@ Notice how it got rid of the lines as parts. Instead, devices/components that we
         "node2": "gnd"
     }]
 }
+
+Notice another quirk of nodeID: 
+For a resistor and capacitor in series, without anything connected to their outward ports, nodeID outputs the following: 
+The outward unconnected nodes by default get initialized to "gnd"... 
+{"R":[{"id":"R_1","name":"R_1","value":10000,"node1":"gnd","node2":"1"}],"C":[{"id":"C_1","name":"C_1","value":0.0001,"node1":"1","node2":"gnd"}]}
