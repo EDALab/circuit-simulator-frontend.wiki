@@ -449,3 +449,7 @@ Notice another quirk of nodeID:
 For a resistor and capacitor in series, without anything connected to their outward ports, nodeID outputs the following: 
 The outward unconnected nodes by default get initialized to "gnd"... 
 {"R":[{"id":"R_1","name":"R_1","value":10000,"node1":"gnd","node2":"1"}],"C":[{"id":"C_1","name":"C_1","value":0.0001,"node1":"1","node2":"gnd"}]}
+
+Explanation of nodeID algorithm: 
+Can be found in nodeID.js file alongside the code through comments. 
+A node is a point in the circuit, represented by all the components connected at this point. It is the juncture where these components meet, and it is represented as a list of the components that meet there. For example, R_1-0 is the 1st pin of the resistor R_1, and it is connected to line_1. So the node joining these 2 things together is represented as [R_1-0, line_1]: an array of the pins/lines connected at this node/juncture. 
