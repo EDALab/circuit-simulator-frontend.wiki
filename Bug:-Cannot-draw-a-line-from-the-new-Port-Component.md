@@ -40,3 +40,5 @@ Our port component, when moved and placed around on the grid, moves such that it
 Confirmation: indeed, when trying to connect a wire coming from a resistor component to the port component let's say, then the wire from the resistor stops at the square corner just before the node position of the port, which lies in the middle of the square. The wire from the resistor cannot physically go to the middle of a square on the grid.
 
 But how do we change this behavior for our port component?
+
+FIX: Changed svg 'path' attribute for the port component so that it would line up with the edge of a square. Node coordinates for port were previously -30,0 (left) and 30,0 (right) ==> Now: -40,0 (left) and 40,0 (right)
