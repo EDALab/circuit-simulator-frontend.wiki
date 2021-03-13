@@ -29,4 +29,12 @@ SearchRules(nodestart, nodeend, mode) constructor in lines.js in our case, check
 
 So in AStartSearch constructor, we pass in the start node, end node, vector, and opt (which is option for the operation we are doing -- 'draw')
 And the SearchRules constructor takes in start, end, and opt arguments from that. So we need to figure out why the condition in Problem Area 1 is false.
-          
+
+Console logs of comparison between node passed into checkEndNode and the end node which was initialized in searchRules constructor... the point coordinates are slightly different, so could be source of the issue:
+
+![diff coordinates](https://github.com/EDALab/circuit-simulator-frontend/blob/christina_subcircuits_new/logsDiffCoordinatesForPortBug.PNG)
+       
+Conclusion and What I noticed:
+Our port component, when moved and placed around on the grid, moves such that its pins are always eventually placed at half-squares, hence the coordinate (50.5), whereas the other devices, when moved around the grid and placed by the user, are auto-shifted to be placed at square corners (ie whole number coordinates) -- so perhaps this is the root of the problem. 
+
+But how do we change this behavior for our port component?
