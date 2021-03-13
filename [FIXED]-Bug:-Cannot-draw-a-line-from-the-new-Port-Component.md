@@ -1,3 +1,4 @@
+Link to related issue [here.](https://github.com/EDALab/circuit-simulator-frontend/issues/10)
 Screenshot for Reference: 
 ![port bug console log](https://github.com/EDALab/circuit-simulator-frontend/blob/christina_subcircuits_new/PortBug.PNG)
 
