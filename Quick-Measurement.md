@@ -1,0 +1,16 @@
+Quick Measurement functionality can only be used in DC simulation. It allows users to quickly measure the voltage between two nodes that are present in the graph.
+
+To access the quick measurement sidebar, users need to hover their mouse to the bottom right of the screen until an icon saying QM pops up. Upon clicking that icon, users will see the quick measurement side bar pop up, just like any other sider bars.
+
+Inside the Quick Measurement sidebar, there will be two input boxes: Node 1 and Node 2. Users should input the two nodes where the voltmeter should connect to here. Note that a set structure storing all the nodes created in the graph will be used to test if a valid input is received. Users can only input nodes that exist in the graph. If a user tries to insert a node name that does not exist, an alert will pop out asking the user to change the input.
+
+When both inputs are properly inserted, click the run button to the right to measure the voltage between those two nodes. System will ignore all the voltmeters in the graph and connect a virtual voltmeter between the two nodes listed by the user. If one or two nodes is missing while pressing the run button, an alert will pop up saying that user need to complete inserting the nodes he/she wants to measure.
+
+The system can deal with some of the corner cases involved in the node naming.
+Suppose a user creates a node label device and write down its name in the quick measurement sidebar. Later, the user no longer needs that node label device so he/she removed that node label, the name in the sidebar will also be removed to avoid measuring the nodes that does not exist in the graph. Similarly, if that user decides to change the name of that device instead of removing it, the corresponding name will also be changed in the sidebar.
+
+In order to ensure all the nodes labels are distinct, two node names cannot have the same name. System will prevent users from inserting a label name that currently exist in the graph. This restricting does not apply to regular circuit components (i.e. their can have duplicated names). When a node label is dragged from the Add New Component sidebar, it will be automatically assigned a name. If a user accidently name a node labeling device to the name that will be automatically assigned to the next label, when dragging the next one, the system will skip the pre-existing node to avoid duplication. (For example, first device is automatically named to Label_1, second one should be Label_2 but user change the first one's name to Label_2 before creating the second one. Then, when the user try to drag a second label device, it will be automatically named to Label_3.
+
+In order to implement all the features listed above, a set structure named "labelSet" is created in the beginning of the part.js file. This set will be appended when the user insert or name a label component, and its corresponding will be removed from the set if the user delete or rename a label.
+
+The quick measurement testing button has an id of 'qmRunButton', a listener is added in main.js and will be activated upon single click on the simulate button. It will read the nodes indicated by the users and generate a static simulation request in the same manner as the regular static simulation. The result will be listed below.
