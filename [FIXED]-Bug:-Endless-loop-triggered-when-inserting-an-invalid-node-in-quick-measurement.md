@@ -1,0 +1,10 @@
+Our system will prevent users from inserting an invalid node to the quick measurement panel.
+If the node inserted does not exist in the graph and the user tries to focus on other part of the page (By clicking somewhere other than the input box), an alert will pop out saying that "Cannot access this node." After the alert pops up, system will put the focus back to the input box to ensure the user change it to the correct label.
+
+However, while an alert is popped up, user cannot change the content of the input box. If the user tries to click the OK in the alert box, system will think that user again tries to leave the input box before correctly putting the label name. Another alert will be popped up which blocks the user from editing the label name. This will create an endless loop such that user can no longer change anything on the page.
+
+To fix this issue, I replaced the alert to a console log. This will ensure that when user tries to enter a wrong label name, there will not be anything preventing the user editing the input box. Like before, system will still change focus back to the input box if needed.
+
+However, another issue is raised. Before, a alert box is popped which prevent the sidebar from being closed. If we directly change console log method and user click on the left shade area, the sidebar can be closed. Next time the user open the quick measurement panel, user can choose to focus on another input box which means the system can no longer ensure the user to insert a correct label before leave.
+
+To solve this new issue, I created a variable named QMLock. If any of the quick measurement input box is focused, the value of that variable is set to true, upon focusing out of the input, if the input is valid, QMLock will be set to false. Now, when the left shaded are is clicked, system will check if QMLock is true, if it is, system will not close the sidebar.
