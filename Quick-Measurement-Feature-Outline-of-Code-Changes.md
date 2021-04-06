@@ -1,1 +1,0 @@
-Quick Measurement Feature Outline of Code Changes
