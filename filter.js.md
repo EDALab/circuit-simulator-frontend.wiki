@@ -1,0 +1,1 @@
+Filter.js is used to filter out unwanted information contained by the circuit elements.
