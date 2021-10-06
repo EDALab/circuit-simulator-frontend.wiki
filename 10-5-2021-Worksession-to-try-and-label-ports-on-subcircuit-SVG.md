@@ -14,12 +14,20 @@ P_1--P_1 --> case of user sticking with application-generated name
 3. To figure out why they were not being displayed on svg when dragging subcircuit, i noticed that the text component being added to the svg html element in createPart() had the class "features-text". So after control + F -ing it in the codebase, i found it was used in the textVisition() method, which I also found is responsible for placing the text on the svg/grid and therefore displaying it. I also added a breakpoint on the code snippet i showed above and looked at the variables during debugging in the chrome browser and saw that the portIdentifiers array, while this above code was executing, was empty! This is because the subcircuits constructor, when it is in the mode of creating a concrete instance, needs the subcircuit attributes reinitialized (no persistence from db or object permanence). We had already passed in partType-subcircuitCustomName as data to the subcircuit in case of concrete instance to reinitialize these values before, so i thought of modifying the constructor yet again to accept more info in the concrete instance case: the portidentifiers array. After making this change and following the breakpoint and execcution using chrome debugger, i saw that the portIdentifiers array was being detected as full when the createPart() method was called from within the subcircuit constructor, but still no text displayed on svg. 
 
 So far, I can see the following error message: 
+
 `Uncaught TypeError: cur.mouse is not a function`
-    `at PartsCollection.putDownParts (script.min.js:11257)`
-    `at HTMLDivElement.<anonymous> (script.min.js:1411)`
-    `at HTMLDivElement.dispatch (script.min.js:3993)`
-    `at HTMLDivElement.elemData.handle (script.min.js:3907)`
-    `at HTMLButtonElement.click (script.min.js:670)`
-    `at HTMLDivElement.dispatch (script.min.js:3993)`
-    `at HTMLDivElement.elemData.handle (script.min.js:3907)`
+`at PartsCollection.putDownParts (script.min.js:11257)`
+    
+`at HTMLDivElement.<anonymous> (script.min.js:1411)`
+    
+`at HTMLDivElement.dispatch (script.min.js:3993)`
+    
+`at HTMLDivElement.elemData.handle (script.min.js:3907)`
+    
+`at HTMLButtonElement.click (script.min.js:670)`
+    
+`at HTMLDivElement.dispatch (script.min.js:3993)`
+    
+`at HTMLDivElement.elemData.handle (script.min.js:3907)`
+
 And by placing some breakpoints in createPart as well as textVisition methods, I have a rough idea of where the bug is in terms of general area, but will delve more deeply into it to fix it in subsequent worksessions. To fix this bug, we will need an understanding of the math the code uses when playing around with coordinates to place different pieces of text onto a part svg. 
