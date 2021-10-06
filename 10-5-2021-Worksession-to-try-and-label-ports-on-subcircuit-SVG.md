@@ -16,6 +16,7 @@ P_1--P_1 --> case of user sticking with application-generated name
 So far, I can see the following error message: 
 
 `Uncaught TypeError: cur.mouse is not a function`
+
 `at PartsCollection.putDownParts (script.min.js:11257)`
     
 `at HTMLDivElement.<anonymous> (script.min.js:1411)`
