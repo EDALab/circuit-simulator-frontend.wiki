@@ -1,5 +1,7 @@
 Goal: when dragging subcircuit SVG onto the grid, display labels for the names of the ports near the port locations (these names can be the default port names assigned by the application code or the custom names assigned by users themselves)
 
+## Worksession 10/5/2021
+
 So, steps done during worksession along with observations:
 1. Add portIdentifiers property (it is an array of strings) as a property of the subcircuit object. Format of a portIdentifier string is basically the auto-generated port label by the application (ie P_1 or P_4 for example...etc..) and concatenated with the user's custom name (or the application-generated name) (using the delimiter -- between them)
 Full example: P_1--outport --> case of user choosing "outport" as custom name
@@ -32,3 +34,15 @@ So far, I can see the following error message:
 `at HTMLDivElement.elemData.handle (script.min.js:3907)`
 
 And by placing some breakpoints in createPart as well as textVisition methods, I have a rough idea of where the bug is in terms of general area, but will delve more deeply into it to fix it in subsequent worksessions. To fix this bug, we will need an understanding of the math the code uses when playing around with coordinates to place different pieces of text onto a part svg. 
+
+## Worksession 10/6/2021: 
+The above bug is gone now, and subcircuit can now be dragged and displays the custom port names. Not sure how this bug is no longer appearing. 
+
+Made design changes to the portIdentifiers property: 
+Instead of it being a list of strings where "--" is a delimiter, decided to change it to become a javascript object (hashmap) where keys are the port IDs which are of the form "P_[integer]" and the values are the port custom names that the user gives the ports. If the user did not change the default name, the value is the default name, which is same as id. 
+
+Why did I change it? Having a delimiter limits what the user can use as a custom name, which we already did for the subcircuit custom name, and probably for port custom name, the same restrictions for characters that are not allowed apply. But these restrictions exist due to the pre-established code not written by us; therefore, we do not want to add onto the list of restrictions and have to parse things to manipulate the port name/id... better to have them as properties separate from each other. 
+
+Currently, the subcircuit can be dragged, but the custom port names are just placed vertically below the custom port name. I will need to change this behavior by modifying the textVisition function in subcirucits.js. This function is responsible for placing the text related to a part. I need to also probably make sure the node svg has a property that stores the port id/port custom name combo to identify which node on the grid corresponds to which custom port name internally. As in, when user connects something to a node of the subcircuit, the frontend detects a connection sure, but we should make sure that there is a tie between this node and the port name given to that node's location, so that when we send info to the backend, the netlist is built right. Need investigation. 
+Example of how subcircuit currently appears on grid: 
+
