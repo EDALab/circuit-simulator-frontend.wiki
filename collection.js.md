@@ -1,1 +1,2 @@
-collection.js documentation
+Note: First line in the file sets a capacity limit of 50 devices of a single type on the grid at any given time 
+So you can only have 50 resistors on the grid at one time, 50 capacitors, 50 transistors, etc... You could have all 150 devices on the grid at one time, but only 50 of each type.
