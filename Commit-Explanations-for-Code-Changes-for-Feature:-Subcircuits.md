@@ -1,5 +1,3 @@
-**NOTE: In the below text and in comments in the code, sometimes we keep using subcircuitHTMLId and in one moment we say it is of the form "subcircuitType_subcircuitName" and in the other we say it is of the form "subcircuitCustomName_X_number"... the reality is, if you go through the creation of a subcircuit and see it displayed in the parts menu, then inspect the Elements tab of the google chrome browser (CTRL+SHIFT+I then click Elements) and navigate to the div containing the newly created subcircuit part, you will see its html id as "subcircuitType_subcircuitName" -- that is the actual subcircuitHTMLId format.. whereas when you deal with dragging subcircuits onto the grid and using them in the javascript code, the id is of the form "subcircuitCustomName_X_number" and this can be seen by adding console log statements in the codebase in the places of code that get executed when dragging a subcircuit onto the grid and playing with it, or also adding breakpoints and debugging and stepping into the code using chrome devtools**
-
 ## subcircuit svg in the parts menu after creating subcircuit is not displayed fully correctly but somewhat working
 
 main.js: In the "create subcircuit" workflow method, added logic to add the svg of a created subcircuit to the parts menu on the left side of the screen. This logic involved adding the string of text for the html button containing the subcircuit svg specs. Context: the html for the grid page is such that the parts menu is made up of successive div components, each of which contains 3 parts max, up until the last row which at the time contained just one part: the port part. So our logic had to get the list of divs by their class "div.parts-menu" using jquery, and then focus on the last div and check if the number of button components inside it (which correspond to parts) is < 3 or exactly = 3. If < 3, then add our new subcircuit part into that div by just using the button html specification text and concatenating that to the lastDiv.innerHTML. But that gave some issues because we were concatenating text to the innerHTML and that wasn't 100% clean in translating that to the actual html component... We knew there had to be a better way of doing this.
@@ -54,7 +52,7 @@ code for it looks like this:
         }
         let id;
         const isSubcircuit = tempid.includes("X_"); // TODO: restrict users from using custom names for their subcircuits that contain the delimiter character we use: "_" - do it in main in validateSubcircuit
-        if(isSubcircuit) { // had to do this because we have subcircuitHTMLId that we set to be customname_X_[number]
+        if(isSubcircuit) { // had to do this because we have subcircuit id for the svg <g> html element of the subcircuit svg that we set to be customname_X_[number]
             // due to us needing to have name and X_[number] to uniquely identify a subcircuit part 
 
             // In both cases we are trying to isolate id = X_number, since it is the id used in partsAll array
@@ -69,7 +67,7 @@ code for it looks like this:
             // dealing with a subcircuit part itself, so we split with the _ as a delimiter
 
             // The only reason why we would ever have an ID for the subcircuit of the form subcircuitName_X_number
-            // is because this ID is used as subcircuitHTMLId, which is the ID of the SVG element in the HTML document
+            // is because this ID is used as subcircuit id for the svg <g> html element of the subcircuit svg built in createPart()
             // so that we can easily identify it with our own eyes when we inspect code. 
             else {
                 var substringsOfId = tempid.split('_');
