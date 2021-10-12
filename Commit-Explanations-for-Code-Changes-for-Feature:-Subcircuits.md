@@ -138,3 +138,17 @@ context.on("click", "#parts-delete", function (event) {
   return false;
 });
 ```
+
+## attempt at getting ports labeled when dragging subc onto grid - accomplished a lot in pipeline to do it but dragging subcircuit bugs at the moment cuz need to figure out how to display the new portIdentifiers in textVisition method responsible for displaying svg text
+
+Added a property to a subcircuit two port template. the object is a list of port identifiers, each identifier of the format: portId--portCustomName, with port IDs being of the format: P_number
+
+## changed the way portIdentifiers are formatted into now a hashmap where key is portId and value is port custom name
+portIdentifiersMap: { portId1: portCustomName1, portId2: portCustomName2, etc..}
+example: port ids are in the format: P_1 usually, and custom name is a custom name chosen by the user when building their subcircuit
+so an example of a port identifier map could be: { "P_1": "INPORT", "P_2": "OUTPORT" }
+
+Now, custom port names appear on the subcircuit svg when it is dragged onto the grid, but they are stacked vertically along w/ the subcircuit custom name
+Need to modify the textVisition method to place them next to their respective ports on left and right side (in case of 2 port subcircuits) and in predetermined locations as well for more than 2 ports - for this, need to understand the coordinate math and variables used in the code and also could probably change the dx and dy attributes of the svg of a subcircuit on the grid in the "Element" tab of the inspection console in google chrome and observe the change in text location to get an idea about the coordinate system used in the svg 
+
+Bug from last commit was resolved not sure how
