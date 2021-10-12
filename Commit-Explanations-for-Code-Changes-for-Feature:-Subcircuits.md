@@ -106,6 +106,10 @@ like the pins of the port component because we were running into the same error/
 
 **TODO: link the BUGFIX wiki page here**
 
+## fixed bug in drawing wire from 2 port subcircuit - removed reassignment of this.name to this.id in createPart() subcircuit method
+
+Did exactly as said in commit message.. we wanted the name of the subcircuit <g> html element to have format: subcircuitCustomName_X_number 
+
 ## Added if statement in filter method to detect subcircuit as part of overall circuit simulation
 
 filter.js: we noticed that after all our work to get wires successfully drawn from subcricuit and to drag it onto the grid, when sending circuits containing subcircuits for simulation, the subcricuit was not detected as part of the circuit. This is because:
