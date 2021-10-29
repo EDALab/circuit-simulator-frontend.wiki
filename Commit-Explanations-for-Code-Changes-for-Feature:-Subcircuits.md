@@ -158,3 +158,4 @@ Need to modify the textVisition method to place them next to their respective po
 Bug from last commit was resolved not sure how
 
 - NEED to also figure out convention for port ids: P_1 is gna refer to the port on the right of a subcircuit always? and P_2 is gna refer to the port on the left of the subcircuit always? regardless of the auto-generated frontend ids P_1 and P_2 that could label the left and right port respectively... maybe our port ids should thus be 1, 2, 3... since here we are defining port ids that are according to our numbering convention: ie, always number left port = 2, right port = 1, top port (in case of 3 port subcircuit) = 3, etc... regardless of for example, if user/frontend auto-generated names: P_1 for port in position 2, P_3 for port in position for example... 
+Nodes are already numbered 0, 1 by default and 0 and 1 are left and right respectively... so figure out how to apply that to ports
