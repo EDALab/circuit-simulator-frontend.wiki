@@ -149,6 +149,12 @@ example: port ids are in the format: P_1 usually, and custom name is a custom na
 so an example of a port identifier map could be: { "P_1": "INPORT", "P_2": "OUTPORT" }
 
 Now, custom port names appear on the subcircuit svg when it is dragged onto the grid, but they are stacked vertically along w/ the subcircuit custom name
+How I managed to get the custom port names displayed at least: added this code snippet in the createPart method in subcircuits.js file
+`for(let i = 0; i < Object.keys(this.portIdentifiers).length; i++) {
+        tempDate.append($("<tspan>", SVG_NS).text(this.portIdentifiers["P_" + (i+1)])); // appends the custom name that is accessed by the key that is the port ID in the portIdentifiers map! 
+      }`
 Need to modify the textVisition method to place them next to their respective ports on left and right side (in case of 2 port subcircuits) and in predetermined locations as well for more than 2 ports - for this, need to understand the coordinate math and variables used in the code and also could probably change the dx and dy attributes of the svg of a subcircuit on the grid in the "Element" tab of the inspection console in google chrome and observe the change in text location to get an idea about the coordinate system used in the svg 
 
 Bug from last commit was resolved not sure how
+
+- NEED to also figure out convention for port ids: P_1 is gna refer to the port on the right of a subcircuit always? and P_2 is gna refer to the port on the left of the subcircuit always? regardless of the auto-generated frontend ids P_1 and P_2 that could label the left and right port respectively... maybe our port ids should thus be 1, 2, 3... since here we are defining port ids that are according to our numbering convention: ie, always number left port = 2, right port = 1, top port (in case of 3 port subcircuit) = 3, etc... regardless of for example, if user/frontend auto-generated names: P_1 for port in position 2, P_3 for port in position for example... 
