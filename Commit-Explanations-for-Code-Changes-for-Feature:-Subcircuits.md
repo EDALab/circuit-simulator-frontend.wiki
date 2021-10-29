@@ -139,7 +139,7 @@ context.on("click", "#parts-delete", function (event) {
 });
 ```
 
-## attempt at getting ports labeled when dragging subc onto grid - accomplished a lot in pipeline to do it but dragging subcircuit bugs at the moment cuz need to figure out how to display the new portIdentifiers in textVisition method responsible for displaying svg text
+## attempt at getting ports labeled when dragging subc onto grid - accomplished a lot in pipeline to do it but dragging subcircuit bugs at the moment (as in i cant drag cuz i get error console message) cuz need to figure out how to display the new portIdentifiers in textVisition method responsible for displaying svg text
 
 Added a property to a subcircuit two port template. the object is a list of port identifiers, each identifier of the format: portId--portCustomName, with port IDs being of the format: P_number
 
