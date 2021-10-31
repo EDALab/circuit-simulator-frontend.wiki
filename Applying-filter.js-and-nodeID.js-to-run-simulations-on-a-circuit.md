@@ -452,4 +452,4 @@ The outward unconnected nodes by default get initialized to "gnd"...
 
 Explanation of nodeID algorithm: 
 Can be found in nodeID.js file alongside the code through comments. 
-A node is a point in the circuit, represented by all the components connected at this point. It is the juncture where these components meet, and it is represented as a list of the components that meet there. For example, R_1-0 is the 1st pin of the resistor R_1, and it is connected to line_1. So the node joining these 2 things together is represented as [R_1-0, line_1]: an array of the pins/lines connected at this node/juncture. 
+A node is a point in the circuit, represented by all the components connected at this point. It is the juncture where these components meet, and it is represented as a list of the components that meet there. For example, R_1-0 is the 1st pin (as in the left point of connection to the resistor R_1) of the resistor R_1, and it is connected to line_1. So the node joining these 2 things together is represented as [R_1-0, line_1]: an array of the pins/lines connected at this node/juncture. 
