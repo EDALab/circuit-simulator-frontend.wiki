@@ -123,7 +123,7 @@ The final step is to run the frontend, backend, and NGINX.
 ### Backend
 To run it manually, we use gunicorn which is a WSGI to run the backend:
 1. ``` cd virtual-circuits-lab ```
-2. ``` gunicorn --workers 5 --bind unix:virtual-circuits-lab.sock -m 007 app:app ```
+2. ``` gunicorn --w 5 --b 0.0.0.0:8000 app:app ```
 
 What we do in the current implementation is run the backend as a linux service and pass the command to run it manually in the .service file.
 ### NGINX
