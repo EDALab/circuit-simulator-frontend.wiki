@@ -136,7 +136,16 @@ Run the following commands to start or restart the nginx service:
 * ```sudo systemctl restart nginx ```
 
 # Architecture
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/architecture.png)'
 
+Client (web browser): Goes to server IP (http://132.206.31.70/ automatically on port 80) on their browser and sees frontend and can drag and drop circuit parts onto grid and run simulations 
+
+NGINX : Reverse proxy running on port 80, which forwards client requests to appropriate process, I.e., frontend or backend.  
+
+
+Flask Backend: Gunicorn WSGI HTTP server that accepts all REST endpoint requests redirected from NGINX that originate from the frontend process 
+
+Frontend : User interface that is run in clients’ web browsers but also runs in client browser?? 
 # Bugs and Errors
 1. We still have problems with the ngspice dependency:
 2. 
