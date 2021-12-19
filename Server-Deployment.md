@@ -2,6 +2,9 @@
 Contact Arthur Dubrovskiy for Server Credentials at [arthur.dubrovskiy@mcgill.ca](arthur.dubrovskiy@mcgill.ca). <br>
 To have the application set up and running on the VM, follow the following instructions: 
 
+# Initial steps
+We initially followed this [link](https://youtu.be/goToXTC96Co) to set up the server's firewall, ssh keys, and to learn how to run gunicorn for the flask backend. We didn't configure environment variables though. 
+
 ## Install All Dependencies 
 
 1. Clone frontend and backend repositories to VM in home directory  
@@ -131,8 +134,157 @@ Run the following commands to start or restart the nginx service:
 * ``` sudo systemctl start nginx ```
 * ```sudo systemctl stop nginx ```
 * ```sudo systemctl restart nginx ```
+
+# Architecture
+
 # Bugs and Errors
 1. We still have problems with the ngspice dependency:
 2. 
+### October 20
+Server deployment with nginx and gunicorn recommended for Flask 
+
+Steps: 
+
+sudo apt update && sudo apt upgrade 
+
+hostnamectl set-hostname capstone-server 
+
+Nano /etc/hosts 
+
+Ipaddress 	capstone-server 
+
+adduser christina? 
+
+adduser christina sudo 
+
+mkdir .ssh 
+
+ 
+
+Set up ssh keys 
+
+Set up firewall 
+
+Sudo apt install python3-pip 
+
+Need to set up config file for environment variables 
+
+Error while trying to run flask app: 
+Error installing nginx: 
+### October 24
+Error we got when trying to run nginx 
+
+Fix: Change ownership of the file to be able to edit /etc/nginx/sites-enabled/default and comment out the line “listen [::]:80 default_server;”  
+
+The error message indicates that the service is trying to start on IPv6 address “[::]:80” and failed due to unsupported address family. It means, the machine does not have an IPv6 address set. 
+
+Restart nginx server: sudo systemctl restart nginx 
+
+Run sudo nginx –t to test out nginx conf file and see if error persists. sudo nginx -t should test all files and return errors and warnings locations 
+
+ 
+
+If you try to run nginx with “sudo nginx” and get back the error saying “bind() to 0.0.0.0:80 failed (98: address already in use)”, then run “ps -ef | grep nginx” and kill the nginx master process using its pid with “sudo kill [pid]”. Rerun “sudo nginx” and it should work now.  
+
+ 
+
+Everytime tutorial(s) say to run “sudo systemctl restart nginx”, the terminal will tell u it failed because address already in use (error mentioned in above paragraph), so to circumvent it, you first have to do the ps –ef command and kill the process and THEN run the restart command.  
+
+ 
+
+ 
+Fixing libngspice missing library Worksession 10/28/2021: (Links to rmmbr what we did so we can document it) 
+
+https://pyspice.fabrice-salvaire.fr/releases/v1.6/installation.html 
+
+https://stackoverflow.com/questions/61981689/oserror-cannot-load-library-libngspice-so 
+
+https://packages.ubuntu.com/search?suite=default&section=all&arch=any&keywords=libngspice&searchon=names 
+
+https://ubuntu.pkgs.org/20.04/ubuntu-universe-arm64/libngspice0-dev_31.3-2_arm64.deb.html 
+
+https://www.devmanuals.net/install/ubuntu/ubuntu-20-04-focal-fossa/installing-libngspice0-dev-on-ubuntu20-04.html 
+
+ 
+
+Installed libngspice0 using sudo apt install and renamed it to libngspice to match the name of the library that is missing in the error message that running the backend produced for us on the server. 
+
+Need to find the location to place this library in  
+### November 1
+We went to the filepath in the error message stacktrace: which was …. ngspice/Shared.py bc it was loading the library using variable self.library_path 
+
+And checked out what the library_path was initialized to by adding a print statement to see the final product for the filepath, so that we could place our file, libngspice.so, in that filepath 
+
+Turns out, the filepath it is looking in is the curr directory that is same as Shared.py, for the file called libngspice.so 
+
+So we are moving libngspice.so to this directory: ~/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/lib/python3.7/site-packages/PySpice/Spice/NgSpice 
+
+ 
+
+This did not work. 
+
+ 
+
+Next,  
+
+We tried following the steps outlined in this github issue: https://github.com/FabriceSalvaire/PySpice/issues/234 
+
+We had already installed ngspice using the instructions from the pyspice documentation (which was incomplete)  
+
+ 
+
+Ddnt work, so we tried, based on these forums: 
+
+https://pyspice.discourse.group/t/oserror-cannot-load-library-libngspice-so/37/3 
+
+https://pyspice.discourse.group/t/linux-installation-of-libngspice/84/3 
+
+ 
+
+(2nd one specifically) post by cyber-g which had instructions to install libngspice0-dev, not just simply libngspice0, but after installing it using sudo apt install, we cldnt find libngspice0.so on the server  
+
+ 
+
+Downgraded libngspice0 from 35 to 32.2:  
+
+sudo dpkg -i libngspice0_32.2+ds-1_amd64.deb 
+### November 10, 12 & 15
+FIX NGSPICE DEPENDENCY:
+•	Ensure that ngspise is installed using : sudo apt install ngspice
+•	Run the command ngspice and see that it works
+•	Go into virtualenvs site-packages, go into PySpice, vim Simulation.py, found the class CircuitSimulator, in which he changed in the else block, change ngspice-shared to ngspice-subprocess
+Used this tutorial to set up a service: https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-18-04
+FIXED NGSPICE DEPENDENCY in .service file:
+•	Added /usr/bin to path in virtual-circuits-lab-backend.service because it contains the ngspice executable which is a dependency of our application
+
+```
+[Unit]
+Description=Gunicorn instance to servce virtual circuits lab backend
+After=network.target
+ 
+[Service]
+User=andre
+Group=www-data
+WorkingDirectory=/home/andre/virtual-circuits-lab
+Environment="PATH=/home/andre/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/bin:/usr/bin"
+ExecStart=/home/andre/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/bin/gunicorn --workers 5 --bind unix:virtual-circuits-lab.sock -m 007 app:app
+ 
+[Install]
+WantedBy=multi-user.target
+```
+Bug:
+ 
+### November 16
+### November 26
+### December 4
 # TODO
-1. 
+1. Fix libngspice dependency issue (somewhat fixed, still buggy) 
+
+2. Make sure frontend and backend are always running (currently manually running) 
+
+* https://stackoverflow.com/questions/13654688/what-is-the-correct-way-to-leave-gunicorn-running 
+
+* https://docs.gunicorn.org/en/stable/deploy.html 
+
+3. Set up config variables that are dependent on runtime environment 
+* Frontend has hardcoded URLs for sending requests to backend 
