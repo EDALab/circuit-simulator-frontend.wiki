@@ -275,8 +275,83 @@ WantedBy=multi-user.target
 Bug:
  
 ### November 16
+At VM IP address:  
+
+After 1st request to simulate, frontend displays the following: 
+
+ ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM1.png)
+
+And backend displays the following: 
+ ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM2.png)
+ 
+
+Then, after pressing on simulate button a 2nd time, frontend displays the following: 
+ ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM3.png)
+ 
+
+ 
+
+And the backend displays the following: 
+ ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM4.png)
+ 
+
+Locally running simulation on same circuit: 
+
+After 1st request to simulate, frontend displays the following: 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local1.png)
+
+And backend displays the following: 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local2.png)
+
+
+Then, after pressing on simulate button a 2nd time, frontend displays the following: 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local3.png) 
+
+And the backend displays the following: 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local4.png)
+
+
+Now, AC version of this circuit, aka just using AC voltage source 
+
+At VM IP address: 
+
+For the first simulation request with ac voltage source, nothing appears on the screen until the play button is pressed for the second time 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM_AC1.png)
+
+Meanwhile in the backend: 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16VM_AC2.png)
+
+Localhost: 
+
+For first simulation request w/ ac voltage source, nothing appeared on the screen  
+
+Then upon 2nd simulation request: this appears 
+
+ ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local_AC1.png)
+
+Meanwhile, backend looks like:  
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/Nov16Local_AC2.png)
 ### November 26
-### December 4
+opSimulation using diode: inside subcirucit: error creating diode element 1N418 
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/nov26.png)
+  
+
+Outside of subcircuit: we just see repeatedly the msg: the results of this simulation will be shown here when finished – not even an alert for 500 internal server error 
+
+Simulation using resistors/capacitors, simple stuff: internal server error – always due to the msg: vv_1 is a shorted vsrc, then click second time and it works  
+
+ 
+
+Simulation using BJTs: inside subcircuit: error creating bjt element 2n222a 
+
+![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/nov26_2.png)
+
 # TODO
 1. Fix libngspice dependency issue (somewhat fixed, still buggy) 
 
