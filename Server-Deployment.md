@@ -1,4 +1,6 @@
 # Setup Instructions 
+You would have to ssh to andre@capstone.ece.mcgill.ca. Please make sure you are connected to the McGill VPN before doing so.
+
 Contact Arthur Dubrovskiy for Server Credentials at [arthur.dubrovskiy@mcgill.ca](arthur.dubrovskiy@mcgill.ca). <br>
 To have the application set up and running on the VM, follow the following instructions: 
 
@@ -27,11 +29,11 @@ Frontend: gulp build within the circuit-simulator-frontend directory and ensure 
 
 Running the backend as a service (used https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-18-04)  
 
-Make sure gunicorn is installed within backend pipenv environment 
+Make sure gunicorn is installed within backend pipenv environment. In other words, make sure that the gunicorn module is installed with pip for the flas backend. 
 
 Create a service file with the name of the service, which ensures that the backend runs with gunicorn which is found in the virtual environment for the backend. Look at ExecStart for the gunicorn command 
 
-1. sudo nano /etc/systemd/system/myproject.service 
+1. sudo nano /etc/systemd/system/virtual-circuits-lab-backend.service 
 
 Below is the service file for virtual-circuits-lab-backend.service: 
 
@@ -68,7 +70,7 @@ WantedBy=multi-user.target
 4. ``` sudo systemctl status virtual-circuits-lab-backend ```
 ### Configure nginx (used same tutorial as above) 
 
-Set up a server block in /etc/nginx/sites-available 
+Set up a server block called virtual-circuits-lab-backend.service in the following directory /etc/nginx/sites-available
 
 ```
 server { 
@@ -128,12 +130,14 @@ To run it manually, we use gunicorn which is a WSGI to run the backend:
 1. ``` cd virtual-circuits-lab ```
 2. ``` gunicorn --w 5 --b 0.0.0.0:8000 app:app ```
 
-What we do in the current implementation is run the backend as a linux service and pass the command to run it manually in the .service file.
+What we do in the current implementation is run the backend as a linux service and pass the gunicorn command in the .service file.
+
 ### NGINX
 Run the following commands to start or restart the nginx service:
 * ``` sudo systemctl start nginx ```
 * ```sudo systemctl stop nginx ```
 * ```sudo systemctl restart nginx ```
+
 
 # Architecture
 ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/architecture.png)'
@@ -144,23 +148,37 @@ Run the following commands to start or restart the nginx service:
 
 * Flask Backend (runs as linux service): Gunicorn WSGI HTTP server that accepts all REST endpoint requests redirected from NGINX that originate from the frontend process 
 
+# Clean Restart of Application when New Changes Have Been Pushed
+For frontend changes:
+1.  `cd circuit-simulator-frontend`
+2. `git pull` the latest changes 
+3. rerun `gulp build`
+
+For backend changes:
+1. `cd virtual-circuits-lab`   
+2. `git pull` the latest changes
+3. restart backend service  using ``` sudo systemctl restart virtual-circuits-lab-backend ```
+4. check status of service using ``` sudo systemctl status virtual-circuits-lab-backend ```
+
+No need to restart nginx if configured correctly.
+
 # Bugs and Errors
-1. We still have problems with the ngspice dependency:
-2. 
+Below are the documented work sessions we had to deploy the application to the server/VM. We have encountered some bugs and errors, some of which have been resolved and others that are yet to be resolved.
 ### October 20
-Server deployment with nginx and gunicorn recommended for Flask 
+We started on the initial server deployment setup based off of a youtube [tutorial](https://youtu.be/goToXTC96Co).
+
 
 Steps: 
 
-sudo apt update && sudo apt upgrade 
+1. sudo apt update && sudo apt upgrade 
 
-hostnamectl set-hostname capstone-server 
+2. hostnamectl set-hostname capstone-server 
 
-Nano /etc/hosts 
+3. nano /etc/hosts 
 
 Ipaddress 	capstone-server 
 
-adduser christina? 
+adduser christina
 
 adduser christina sudo 
 
@@ -168,18 +186,15 @@ mkdir .ssh
 
  
 
-Set up ssh keys 
-
-Set up firewall 
-
-Sudo apt install python3-pip 
+We set up ssh keys, and the firewall 
+ 
 
 Need to set up config file for environment variables 
 
 Error while trying to run flask app: 
 Error installing nginx: 
 ### October 24
-Error we got when trying to run nginx 
+Error we got when trying to run nginx:
 
 Fix: Change ownership of the file to be able to edit /etc/nginx/sites-enabled/default and comment out the line “listen [::]:80 default_server;”  
 
@@ -281,7 +296,7 @@ WantedBy=multi-user.target
 ```
 Bug:
  
-### November 16
+### November 16: Comparing Simulations of Circuit Simulator Running Locally vs. on Server
 At VM IP address:  
 
 After 1st request to simulate, frontend displays the following: 
