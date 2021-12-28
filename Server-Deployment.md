@@ -169,7 +169,6 @@ Below are the documented work sessions we had to deploy the application to the s
 ### October 20
 We started on the initial server deployment setup based off of a youtube [tutorial](https://youtu.be/goToXTC96Co).
 
-
 Steps: 
 
 1. sudo apt update && sudo apt upgrade 
@@ -379,13 +378,9 @@ Simulation using BJTs: inside subcircuit: error creating bjt element 2n222a
 # TODO
 There are still some things we would have liked to implement in our server deployment, that we were not able to do or did not have the time to do. We outline them below for the future team to continue:
 
-1. Fix libngspice dependency issue (somewhat fixed, still buggy) 
+1. Fix libngspice dependency issue (somewhat fixed, still buggy).
 
-2. Make sure frontend and backend are always running (currently manually running) 
-
-* https://stackoverflow.com/questions/13654688/what-is-the-correct-way-to-leave-gunicorn-running 
-
-* https://docs.gunicorn.org/en/stable/deploy.html 
+2. Make sure frontend is always running (currently manually running). Backend is already running as a service.
 
 3. Set up config variables that are dependent on runtime environment 
 * Frontend has hardcoded URLs for sending requests to backend 
