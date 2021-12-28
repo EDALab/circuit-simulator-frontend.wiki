@@ -70,7 +70,7 @@ WantedBy=multi-user.target
 4. ``` sudo systemctl status virtual-circuits-lab-backend ```
 ### Configure nginx (used same tutorial as above) 
 
-Set up a server block called virtual-circuits-lab-backend.service in the following directory /etc/nginx/sites-available
+Set up a server block file in the following directory /etc/nginx/sites-available
 
 ```
 server { 
@@ -117,7 +117,9 @@ server {
 
 } 
 ```
- 
+Explanation of the ngninx server block above:
+The server listens on port 80 of `132.206.31.70` for external and internal incoming requests as seen by the first two lines in the server block. For the "/subcircuit", "/static_simulator/Test", and "/transient_simulator/Test" endpoints, nginx forwards the requests to the backend service. Otherwise, for all requests with the following endpoint of "/", the requests are forwarded to the frontend by nginx.
+
 ## Run Frontend, Backend, and NGINX 
 
 The final step is to run the frontend, backend, and NGINX. 
