@@ -164,7 +164,7 @@ For backend changes:
 
 No need to restart nginx if configured correctly.
 
-# Bugs and Errors
+# Work Session Documentation + Bugs and Errors
 Below are the documented work sessions we had to deploy the application to the server/VM. We have encountered some bugs and errors, some of which have been resolved and others that are yet to be resolved.
 ### October 20
 We started on the initial server deployment setup based off of a youtube [tutorial](https://youtu.be/goToXTC96Co).
@@ -176,46 +176,36 @@ Steps:
 2. hostnamectl set-hostname capstone-server 
 
 3. nano /etc/hosts 
-
-Ipaddress 	capstone-server 
-
-adduser christina
-
-adduser christina sudo 
-
-mkdir .ssh 
-
  
+We set up ssh keys, and the firewall. We still need to set up config file for environment variables. 
 
-We set up ssh keys, and the firewall 
- 
+Error while trying to run flask app: <br>
+![serverSetupNoteFlaskRun](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/serverSetupNoteFlaskRun.png)
 
-Need to set up config file for environment variables 
+Error installing nginx: <br>
+![Error installing nginx](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/serverSetupNotesNginxNotWorking.png)
 
-Error while trying to run flask app: 
-Error installing nginx: 
 ### October 24
-Error we got when trying to run nginx:
-
+Error we got when trying to run nginx: <br>
+![Error we got when trying to run nginx](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/serverSetupNotesnginx.png)
 Fix: Change ownership of the file to be able to edit /etc/nginx/sites-enabled/default and comment out the line “listen [::]:80 default_server;”  
 
 The error message indicates that the service is trying to start on IPv6 address “[::]:80” and failed due to unsupported address family. It means, the machine does not have an IPv6 address set. 
 
-Restart nginx server: sudo systemctl restart nginx 
+Restart nginx server: ``` sudo systemctl restart nginx ```
 
-Run sudo nginx –t to test out nginx conf file and see if error persists. sudo nginx -t should test all files and return errors and warnings locations 
+Run sudo nginx –t to test out nginx conf file and see if error persists. sudo nginx -t should test all files and return errors and warnings locations <br>
 
- 
 
-If you try to run nginx with “sudo nginx” and get back the error saying “bind() to 0.0.0.0:80 failed (98: address already in use)”, then run “ps -ef | grep nginx” and kill the nginx master process using its pid with “sudo kill [pid]”. Rerun “sudo nginx” and it should work now.  
-
- 
-
-Everytime tutorial(s) say to run “sudo systemctl restart nginx”, the terminal will tell u it failed because address already in use (error mentioned in above paragraph), so to circumvent it, you first have to do the ps –ef command and kill the process and THEN run the restart command.  
+If you try to run nginx with “sudo nginx” and get back the error saying “bind() to 0.0.0.0:80 failed (98: address already in use)”, then run ``` ps -ef | grep nginx ``` and kill the nginx master process using its pid with ``` sudo kill [pid] ```. Rerun “sudo nginx” and it should work now.  
 
  
 
+Everytime tutorial(s) say to run ``` sudo systemctl restart nginx ```, the terminal will tell you it failed because address already in use (error mentioned in above paragraph), so to circumvent it, you first have to do the ```ps –ef ```  command and kill the process and THEN run the restart command.  
+
  
+
+### October 28
 Fixing libngspice missing library Worksession 10/28/2021: (Links to rmmbr what we did so we can document it) 
 
 https://pyspice.fabrice-salvaire.fr/releases/v1.6/installation.html 
@@ -234,11 +224,12 @@ Installed libngspice0 using sudo apt install and renamed it to libngspice to mat
 
 Need to find the location to place this library in  
 ### November 1
-We went to the filepath in the error message stacktrace: which was …. ngspice/Shared.py bc it was loading the library using variable self.library_path 
+![ngspice bug](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/documentationBugs.png)
+We went to the filepath in the error message stack trace: which was …. ngspice/Shared.py bc it was loading the library using variable self.library_path 
 
 And checked out what the library_path was initialized to by adding a print statement to see the final product for the filepath, so that we could place our file, libngspice.so, in that filepath 
 
-Turns out, the filepath it is looking in is the curr directory that is same as Shared.py, for the file called libngspice.so 
+Turns out, the filepath it is looking in is the current directory that is same as Shared.py, for the file called libngspice.so 
 
 So we are moving libngspice.so to this directory: ~/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/lib/python3.7/site-packages/PySpice/Spice/NgSpice 
 
@@ -250,13 +241,13 @@ This did not work.
 
 Next,  
 
-We tried following the steps outlined in this github issue: https://github.com/FabriceSalvaire/PySpice/issues/234 
+We tried following the steps outlined in this github [issue](https://github.com/FabriceSalvaire/PySpice/issues/234) 
 
 We had already installed ngspice using the instructions from the pyspice documentation (which was incomplete)  
 
  
 
-Ddnt work, so we tried, based on these forums: 
+Didn't work, so we tried, based on these forums: 
 
 https://pyspice.discourse.group/t/oserror-cannot-load-library-libngspice-so/37/3 
 
@@ -268,21 +259,20 @@ https://pyspice.discourse.group/t/linux-installation-of-libngspice/84/3
 
  
 
-Downgraded libngspice0 from 35 to 32.2:  
-
-sudo dpkg -i libngspice0_32.2+ds-1_amd64.deb 
+Downgraded libngspice0 from 35 to 32.2 using ``` sudo dpkg -i libngspice0_32.2+ds-1_amd64.deb ```
 ### November 10, 12 & 15
-FIX NGSPICE DEPENDENCY:
-•	Ensure that ngspise is installed using : sudo apt install ngspice
-•	Run the command ngspice and see that it works
-•	Go into virtualenvs site-packages, go into PySpice, vim Simulation.py, found the class CircuitSimulator, in which he changed in the else block, change ngspice-shared to ngspice-subprocess
+We thought we fixed the ngspice dependency issue:
+•	We ensured that ngspise is installed using : sudo apt install ngspice
+•	We ran the command ngspice to see that it works
+•	We went into virtualenvs site-packages, go into PySpice, vim Simulation.py, found the class CircuitSimulator, in which he changed in the else block, change ngspice-shared to ngspice-subprocess
 Used this tutorial to set up a service: https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-18-04
 FIXED NGSPICE DEPENDENCY in .service file:
 •	Added /usr/bin to path in virtual-circuits-lab-backend.service because it contains the ngspice executable which is a dependency of our application
 
+Below you can see the updated service file
 ```
 [Unit]
-Description=Gunicorn instance to servce virtual circuits lab backend
+Description=Gunicorn instance to service virtual circuits lab backend
 After=network.target
  
 [Service]
@@ -295,8 +285,8 @@ ExecStart=/home/andre/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/bin
 [Install]
 WantedBy=multi-user.target
 ```
-Bug:
- 
+Bug: <br>
+![Backend bug](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/serverdeploymentbugfixnginx.png) 
 ### November 16: Comparing Simulations of Circuit Simulator Running Locally vs. on Server
 At VM IP address:  
 
