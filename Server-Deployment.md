@@ -265,11 +265,16 @@ https://pyspice.discourse.group/t/linux-installation-of-libngspice/84/3
 Downgraded libngspice0 from 35 to 32.2 using ``` sudo dpkg -i libngspice0_32.2+ds-1_amd64.deb ```
 ### November 10, 12 & 15
 We thought we fixed the ngspice dependency issue:
+
 •	We ensured that ngspise is installed using : sudo apt install ngspice
+
 •	We ran the command ngspice to see that it works
+
 •	We went into virtualenvs site-packages, go into PySpice, vim Simulation.py, found the class CircuitSimulator, in which he changed in the else block, change ngspice-shared to ngspice-subprocess
+
 Used this tutorial to set up a service: https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-18-04
-FIXED NGSPICE DEPENDENCY in .service file:
+
+Added something to try and handle ngspice dependency in .service file:
 •	Added /usr/bin to path in virtual-circuits-lab-backend.service because it contains the ngspice executable which is a dependency of our application
 
 Below you can see the updated service file
@@ -288,7 +293,7 @@ ExecStart=/home/andre/.local/share/virtualenvs/virtual-circuits-lab-kTLLDwRl/bin
 [Install]
 WantedBy=multi-user.target
 ```
-Bug: <br>
+Then we got the following Bug: <br>
 ![Backend bug](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/serverdeploymentbugfixnginx.png) 
 ### November 16: Comparing Simulations of Circuit Simulator Running Locally vs. on Server
 At VM IP address:  
