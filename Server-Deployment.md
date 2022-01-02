@@ -68,6 +68,9 @@ WantedBy=multi-user.target
 3. ``` sudo systemctl enable virtual-circuits-lab-backend ```
 
 4. ``` sudo systemctl status virtual-circuits-lab-backend ```
+
+The above steps are to run the backend as a linux service, rather than manually as a standalone process on the OS that is always meant to run. 
+
 ### Configure nginx (used same tutorial as above) 
 
 Set up a server block file in the following directory /etc/nginx/sites-available
