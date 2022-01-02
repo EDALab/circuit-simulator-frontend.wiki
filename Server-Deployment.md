@@ -380,5 +380,4 @@ There are still some things we would have liked to implement in our server deplo
 
 2. Make sure frontend is always running (currently manually running). Backend is already running as a service.
 
-3. Set up config variables that are dependent on runtime environment 
-* Frontend has hardcoded URLs for sending requests to backend 
+3. Set up config variables that are dependent on runtime environment (because Frontend has hardcoded URLs for sending requests to backend that are not decided based on environment variables at runtime)
