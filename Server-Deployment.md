@@ -135,7 +135,7 @@ To run it manually, we use gunicorn which is a WSGI to run the backend:
 1. ``` cd virtual-circuits-lab ```
 2. ``` gunicorn --w 5 --b 0.0.0.0:8000 app:app ```
 
-What we do in the current implementation is run the backend as a linux service and pass the gunicorn command in the .service file.
+What we do in the current implementation is run the backend as a linux service by running "sudo systemctl start virtual-circuits-lab-backend", which invokes the .service file, and specifically, the gunicorn command in that service file. If you want to edit the gunicorn command in the service file to change the number of workers used, you can edit the .service file and then issue "sudo systemctl restart virtual-circuits-lab-backend" command. 
 
 ### NGINX
 Run the following commands to start or restart the nginx service:
