@@ -373,6 +373,8 @@ Simulation using BJTs: inside subcircuit: error creating bjt element 2n222a
 
 ![](https://github.com/EDALab/circuit-simulator-frontend/blob/master/DocumentationScreenshots/nov26_2.png)
 
+The errors of the form "error creating [name] element [filename for the library file that determines how the element is simulated]" would pop up occasionally. When an element is used in simulation, its corresponding lib file is pulled up and used to simulate it according to modeling assumptions about its behavior and specs that the simulator uses - the lib file name is sent from frontend to backend along with other component information. Upon asking previous team (Team 1), we  were told this issue is due to having to change the incoming element file names from frontend to match the filename formats used and searched for in the backend (mainly, changing capitalization of the filename sent from frontend to backend to identify the lib file so that the file name being searched would match what existed in the backend). It is a weird behavior/relic from the previous team's code that we did not refactor and clean up completely - we fixed it by processing the filenames sent from frontend to match what existed in the backend by changing the capitalizations in the backend once it received the filename information from the frontend. 
+
 # TODO
 There are still some things we would have liked to implement in our server deployment, that we were not able to do or did not have the time to do. We outline them below for the future team to continue:
 
